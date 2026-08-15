@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game">
+        <section id="introScreen" class="intro-screen">
+            <div class="eyebrow">LETTER PUZZLE</div>
+            <h1>Letter Puzzle</h1>
+            <div class="rules">
+                <p>Pro Frage gibt es maximal 100 Punkte.</p>
+                <p>Wenn du Hilfe brauchst, kannst du Buchstaben aufdecken lassen, aber das kostet Punkte - proportional zur Anzahl der aufgedeckten Buchstaben.</p>
+                <p>Du hast 3 Lösungsversuche. Nach drei falschen Antworten gibt es 0 Punkte.</p>
+            </div>
+            <button id="startButton" class="primary start-button">Spiel starten</button>
+        </section>
+
+        <div id="gameScreen" class="hidden">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">LETTER PUZZLE</div>
+                    <div id="progress">Frage 1</div>
+                </div>
+                <div class="score-card">
+                    <span>Ø Punkte / Frage</span>
+                    <strong id="score">0</strong>
+                </div>
+            </header>
+
+            <section class="question-card">
+                <div class="question-label">FRAGE</div>
+                <h1 id="question"></h1>
+            </section>
+
+            <section class="board-card">
+                <div id="board" aria-label="Verdeckte Antwort"></div>
+            </section>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+            <section class="controls-card">
+                <div id="revealPanel">
+                    <div class="section-title">Wie viele Buchstaben sollen aufgedeckt werden?</div>
+                    <div class="reveal-row">
+                        <input type="number" id="letterAmount" min="0" value="0" aria-label="Anzahl Buchstaben">
+                        <button id="revealButton">Aufdecken</button>
+                    </div>
+                    <div id="revealCost" class="helper"></div>
+                </div>
+
+                <div id="answerPanel" class="answer-row hidden">
+                    <div class="section-title">Wie lautet die Antwort?</div>
+                    <div class="answer-input-row">
+                        <input type="text" id="answerInput" autocomplete="off" placeholder="ANTWORT EINGEBEN …">
+                        <button id="submitButton" class="primary">Antwort prüfen</button>
+                    </div>
+                </div>
+
+                <div id="attempts" class="attempts">Du hast noch 3 Versuche.</div>
+            </section>
+
+            <button id="skipButton" class="skip-button">Frage überspringen</button>
+
+            <section id="resultCard" class="result-card hidden">
+                <div id="resultTitle"></div>
+                <div id="resultText"></div>
+                <button id="nextButton" class="primary">Nächste Frage</button>
+            </section>
+        </div>
+
+        <section id="sessionResultCard" class="result-card hidden">
+            <div class="eyebrow">SESSION BEENDET</div>
+            <h1 id="sessionResultTitle">Session beendet</h1>
+            <div class="final-scores">
+                <div>
+                    <span>Gesamtpunktzahl</span>
+                    <strong id="totalScore">0</strong>
+                </div>
+                <div>
+                    <span>Ø Punkte / Frage</span>
+                    <strong id="averageScore">0</strong>
+                </div>
+            </div>
+            <p id="sessionResultText"></p>
+            <button id="nextPlayerButton" class="primary">Nächste/r Spieler/in</button>
+        </section>
+    </main>
+
+    <script src="puzzles.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
